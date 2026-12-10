@@ -20,6 +20,27 @@ public class Car {
         position = p;
         gearbox.clutch = clutch;
     }
+    public void gearUp() {
+        gearbox.gearUp();
+    }
+    public void gearDown() {
+        gearbox.gearDown();
+    }
+    public void engUp() {
+        engine.increaseSpeed();
+    }
+    public void engDown() {
+        engine.decreaseSpeed();
+    }
+    public void clutchPress() {
+        clutch.press();
+    }
+    public void clutchRelease() {
+        clutch.release();
+    }
+    public boolean clutchState() {
+        return clutch.clutchState;
+    }
 
     public void turnOn() {
         engine.start();
@@ -37,6 +58,7 @@ public class Car {
         double speed = getActualSpeed();
         position.move(celx, cely, speed, deltaT);
     }
+    //public void getModel
 
     public static void main(String[] args) {
         Car car = new Car(900, "1.9 TDI", 5, 0, 0);
