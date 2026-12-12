@@ -10,4 +10,12 @@ public class Clutch extends Component {
     public void release() {
         clutchState = false;
     }
+    public boolean getClutchState() {
+        return clutchState;
+    }
+    public Clutch() {
+        super("sprzeglo", "dwumasa", 20, 800);
+        this.clutchState = false;
+    }
+
 }

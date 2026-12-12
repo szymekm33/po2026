@@ -7,7 +7,7 @@ import static org.junit.Assert.assertEquals;
 public class CarTest {
 
     @Test
-    public void testActualSpeed() {
+    public void testActualSpeed() throws Exception {
         Car car = new Car(1000, "Test", 5, 0, 0);
         car.turnOn();
         car.clutch.press();
@@ -28,7 +28,7 @@ public class CarTest {
     }
 
     @Test
-    public void testSpeedWithEngineOff() {
+    public void testSpeedWithEngineOff() throws Exception{
         Car car = new Car(900, "Test", 5, 0, 0);
         car.clutch.press();
         car.gearbox.gearUp();
@@ -38,7 +38,7 @@ public class CarTest {
     }
 
     @Test
-    public void testDriveTo() {
+    public void testDriveTo() throws Exception {
         Car car = new Car(1000, "Test", 5, 0, 0);
         car.turnOn();
         car.clutch.press();
@@ -52,7 +52,7 @@ public class CarTest {
     }
 
     @Test
-    public void testDriveToTarget() {
+    public void testDriveToTarget() throws Exception {
         Car car = new Car(1000, "Test", 5, 0, 0);
         car.turnOn();
         car.clutch.press();
@@ -74,5 +74,42 @@ public class CarTest {
 
         assertEquals(2.0, car.position.x, 0.000001);
         assertEquals(3.0, car.position.y, 0.000001);
+    }
+
+    @Test
+    public void testSpeedWithClutchPressed() throws Exception {
+        Car car = new Car(1000, "Test", 5, 0, 0);
+        car.turnOn();
+        car.clutchPress();
+        car.gearUp();
+        assertEquals(0.0, car.getActualSpeed(), 0.000001);
+        car.clutchRelease();
+        assertEquals(10.0, car.getActualSpeed(), 0.000001);
+    }
+
+    @Test
+    public void testTurnOffResetsGear() throws Exception {
+        Car car = new Car(1000, "Test", 5, 0, 0);
+        car.turnOn();
+        car.clutchPress();
+        car.gearUp();
+        car.clutchRelease();
+        car.turnOff();
+        assertEquals(0, car.getGearbox().getCurrentGear());
+        assertEquals(0, car.getEngine().getEngSpeed());
+        assertEquals(0.0, car.getActualSpeed(), 0.000001);
+    }
+
+    @Test
+    public void testCarsHaveIndependentState() throws Exception {
+        Car first = new Car(1000, "Test", 5, 0, 0);
+        Car second = new Car(900, "Test", 6, 0, 0);
+        first.turnOn();
+        first.clutchPress();
+        first.gearUp();
+        first.clutchRelease();
+        assertEquals(0, second.getEngine().getEngSpeed());
+        assertEquals(0, second.getGearbox().getCurrentGear());
+        assertEquals(10.0, first.getActualSpeed(), 0.000001);
     }
 }

@@ -66,6 +66,15 @@
                     <VBox spacing="6"
                           style="-fx-padding: 10;">
 
+                        <Label text="Model silnika"/>
+                        <TextField fx:id="engineModelTextField" editable="false"/>
+
+                        <Label text="Waga silnika"/>
+                        <TextField fx:id="engineWeightTextField" editable="false"/>
+
+                        <Label text="Cena silnika"/>
+                        <TextField fx:id="enginePriceTextField" editable="false"/>
+
                         <Label text="Obroty silnika"/>
                         <TextField fx:id="rpmTextField"
                                    editable="false"/>
@@ -86,6 +95,15 @@
                     <VBox spacing="6"
                           style="-fx-padding: 10;">
 
+                        <Label text="Model skrzyni biegów"/>
+                        <TextField fx:id="gearboxModelTextField" editable="false"/>
+
+                        <Label text="Waga skrzyni biegów"/>
+                        <TextField fx:id="gearboxWeightTextField" editable="false"/>
+
+                        <Label text="Cena skrzyni biegów"/>
+                        <TextField fx:id="gearboxPriceTextField" editable="false"/>
+
                         <Label text="Aktualny bieg"/>
                         <TextField fx:id="gearTextField"
                                    editable="false"/>
@@ -105,6 +123,15 @@
                 <TitledPane text="Sprzęgło" expanded="true">
                     <VBox spacing="6"
                           style="-fx-padding: 10;">
+
+                        <Label text="Model sprzęgła"/>
+                        <TextField fx:id="clutchModelTextField" editable="false"/>
+
+                        <Label text="Waga sprzęgła"/>
+                        <TextField fx:id="clutchWeightTextField" editable="false"/>
+
+                        <Label text="Cena sprzęgła"/>
+                        <TextField fx:id="clutchPriceTextField" editable="false"/>
 
                         <Label text="Stan sprzęgła"/>
                         <TextField fx:id="clutchTextField"

@@ -3,6 +3,7 @@ package agh.po.symulator;
 
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
 
 public class GearboxTest {
 
@@ -30,7 +31,7 @@ public class GearboxTest {
     }
 
     @Test
-    public void testGearUp() {
+    public void testGearUp() throws Exception{
         Gearbox gearbox = new Gearbox(5);
         gearbox.clutch = new Clutch();
         gearbox.clutch.press();
@@ -41,7 +42,7 @@ public class GearboxTest {
     }
 
     @Test
-    public void testGearDown() {
+    public void testGearDown() throws Exception{
         Gearbox gearbox = new Gearbox(5);
         gearbox.clutch = new Clutch();
         gearbox.clutch.press();
@@ -58,8 +59,11 @@ public class GearboxTest {
         Gearbox gearbox = new Gearbox(5);
         gearbox.clutch = new Clutch();
 
-        gearbox.gearUp();
-
-        assertEquals(0, gearbox.currentGear);
+        try {
+            gearbox.gearUp();
+            fail("Expected an exception");
+        } catch (Exception e) {
+            assertEquals(0, gearbox.currentGear);
+        }
     }
 }

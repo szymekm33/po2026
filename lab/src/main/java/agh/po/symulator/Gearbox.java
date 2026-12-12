@@ -7,6 +7,7 @@ public class Gearbox extends Component {
     final double[] ratios;
 
     public Gearbox(int count) {
+        super("skrzynia", "skrzynia", 300, 5000);
         if (count <= 0) {
             throw new IllegalArgumentException("Gear count must be positive.");
         }
@@ -17,19 +18,34 @@ public class Gearbox extends Component {
         }
     }
 
-    public void gearUp() {
-        if (clutch != null && clutch.clutchState && currentGear < gearCount) {
+    public void gearUp() throws Exception {
+        if (clutch == null || !clutch.getClutchState()) {
+            throw new Exception("Najpierw wciśnij sprzęgło!");
+        }
+
+        if (currentGear < gearCount) {
             currentGear++;
         }
     }
 
-    public void gearDown() {
-        if (clutch != null && clutch.clutchState && currentGear > 0) {
+    public void gearDown() throws Exception {
+        if (clutch == null || !clutch.getClutchState()) {
+            throw new Exception("Najpierw wciśnij sprzęgło!");
+        }
+
+        if (currentGear > 0) {
             currentGear--;
         }
     }
 
+    public void resetGear() {
+        currentGear = 0;
+    }
+
     public double getCurrentRatio() {
         return ratios[currentGear];
+    }
+    public int getCurrentGear() {
+        return currentGear;
     }
 }

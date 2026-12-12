@@ -1,17 +1,24 @@
 package agh.po.symulator;
 
 public class Car {
+    private String model;
+    private String registration;
+    private int weight;
     final Engine engine;
     final Gearbox gearbox;
     final Clutch clutch;
     final Position position;
 
     public Car(int speed, String emodel, int count, double xx, double yy) {
-        this(new Engine(speed, emodel), new Gearbox(count), new Clutch(), new Position(xx, yy));
+        this("Unknown", "UNREGISTERED", 1000, speed, emodel, count, xx, yy);
     }
 
-    public Car(Engine e, Gearbox g, Clutch c, Position p) {
-        if (e == null || g == null || c == null || p == null) {
+    public Car(String model, String registration, int weight, int speed, String emodel, int count, double xx, double yy) {
+        this(model, registration, weight, new Engine(speed, emodel), new Gearbox(count), new Clutch(), new Position(xx, yy));
+    }
+
+    public Car(String model, String registration, int weight, Engine e, Gearbox g, Clutch c, Position p) {
+        if (e == null || g == null || c == null || p == null || model == null  || model.isBlank()|| registration == null || registration.isBlank() || weight <=0) {
             throw new IllegalArgumentException("Car requires all four components.");
         }
         engine = e;
@@ -19,11 +26,36 @@ public class Car {
         clutch = c;
         position = p;
         gearbox.clutch = clutch;
+        this.model = model;
+        this.registration = registration;
+        this.weight = weight;
     }
-    public void gearUp() {
+    public String getModel() {
+        return model;
+    }
+    public String getRegistration() {
+        return registration;
+    }
+    public int getWeight() {
+        return weight;
+    }
+    public Engine getEngine() {
+        return engine;
+    }
+    public Clutch getClutch() {
+        return clutch;
+    }
+    public Gearbox getGearbox() {
+        return gearbox;
+    }
+    public Position getPosition() {
+        return position;
+    }
+
+    public void gearUp() throws Exception {
         gearbox.gearUp();
     }
-    public void gearDown() {
+    public void gearDown() throws Exception {
         gearbox.gearDown();
     }
     public void engUp() {
@@ -38,9 +70,7 @@ public class Car {
     public void clutchRelease() {
         clutch.release();
     }
-    public boolean clutchState() {
-        return clutch.clutchState;
-    }
+
 
     public void turnOn() {
         engine.start();
@@ -48,20 +78,31 @@ public class Car {
 
     public void turnOff() {
         engine.stop();
+        gearbox.resetGear();
     }
 
     public double getActualSpeed() {
-        return engine.engSpeed * gearbox.getCurrentRatio();
+        if (clutch.getClutchState()) {
+            return 0;
+        }
+        return engine.getEngSpeed() * gearbox.getCurrentRatio();
     }
 
     public void driveTo(double celx, double cely, double deltaT) {
         double speed = getActualSpeed();
         position.move(celx, cely, speed, deltaT);
     }
-    //public void getModel
 
-    public static void main(String[] args) {
-        Car car = new Car(900, "1.9 TDI", 5, 0, 0);
+    @Override
+    public String toString() {
+        return model + " (" + registration + ")";
+    }
+
+
+
+
+    public static void main(String[] args) throws Exception {
+        Car car = new Car("golf", "KNS8473N",1617, 900, "1.9 TDI", 5, 0, 0);
         car.turnOn();
         car.clutch.press();
         car.gearbox.gearUp();

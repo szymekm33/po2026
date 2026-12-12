@@ -1,5 +1,6 @@
 package agh.po.symulatorgui;
 
+import javafx.scene.control.Alert;
 import agh.po.symulator.Car;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -7,64 +8,132 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public class SamochodController {
-    public ComboBox carComboBox;
-    public TextField modelTextField;
-    public TextField registrationTextField;
-    public TextField weightTextField;
-    public TextField speedTextField;
-    public Button startButton;
-    public Button stopButton;
-    public TextField rpmTextField;
-    public Button speedupButton;
-    public Button speeddownButton;
-    public TextField gearTextField;
-    public Button gearupButton;
-    public Button geardownButton;
-    public TextField clutchTextField;
-    public Button pressButton;
-    public Button releaseButton;
-    public Pane mapPane;
-    public ImageView carImageView;
+    @FXML private ComboBox<Car> carComboBox;
+    @FXML private TextField modelTextField;
+    @FXML private TextField registrationTextField;
+    @FXML private TextField weightTextField;
+    @FXML private TextField speedTextField;
+    @FXML private Button startButton;
+    @FXML private Button stopButton;
+    @FXML private TextField rpmTextField;
+    @FXML private Button speedupButton;
+    @FXML private Button speeddownButton;
+    @FXML private TextField gearTextField;
+    @FXML private Button gearupButton;
+    @FXML private Button geardownButton;
+    @FXML private TextField clutchTextField;
+    @FXML private Button pressButton;
+    @FXML private Button releaseButton;
+    @FXML private TextField engineModelTextField;
+    @FXML private TextField engineWeightTextField;
+    @FXML private TextField enginePriceTextField;
+    @FXML private TextField gearboxModelTextField;
+    @FXML private TextField gearboxWeightTextField;
+    @FXML private TextField gearboxPriceTextField;
+    @FXML private TextField clutchModelTextField;
+    @FXML private TextField clutchWeightTextField;
+    @FXML private TextField clutchPriceTextField;
+    @FXML private Pane mapPane;
+    @FXML private ImageView carImageView;
 
-    private Car car = new Car(1000, "tdi", 5, 0, 0);
+    private Car car;
+    private ObservableList<Car> cars = FXCollections.observableArrayList();
 
+    @FXML
+    private void initialize() {
+        cars.add(new Car("Golf V", "KNS1234",
+                1600, 1000, "1.9 TDI", 5, 0, 0));
+        cars.add(new Car("BMW E46", "KR5678",
+                1500, 900, "2.0 Diesel", 6, 0, 0));
+
+        carComboBox.setItems(cars);
+        carComboBox.getSelectionModel().selectFirst();
+        car = carComboBox.getValue();
+
+        carComboBox.setOnAction(event -> {
+            car = carComboBox.getValue();
+            refresh();
+        });
+        refresh();
+    }
     @FXML
     private void onStartButton() {
         car.turnOn();
+        refresh();
     }
     @FXML
     private void onStopButton() {
-        car.turnOff();
+        car.turnOff(); refresh();
     }
     @FXML
     private void onGearupButton() {
-        car.gearUp();
+        try {
+            car.gearUp();
+        } catch (Exception e) {
+            showError(e.getMessage());
+        }
+        refresh();
     }
     @FXML
     private void onGearDownButton() {
-        car.gearDown();
+        try {
+            car.gearDown();
+        } catch (Exception e) {
+            showError(e.getMessage());
+        }
+        refresh();
     }
     @FXML
     private void onSpeedUpButton() {
-        car.engUp();
+        car.engUp(); refresh();
     }
     @FXML
     private void eonSpeedDownButton() {
-        car.engDown();
+        car.engDown(); refresh();
     }
     @FXML
     private void onPressButton() {
-        car.clutchPress();
+        car.clutchPress(); refresh();
     }
     @FXML
     private void onReleaseButton() {
-        car.clutchRelease();
+        car.clutchRelease(); refresh();
     }
     private void refresh() {
-        clutchTextField.setText(String.valueOf(car.clutchState()));
+        modelTextField.setText(String.valueOf(car.getModel()));
+        registrationTextField.setText(String.valueOf(car.getRegistration()));
+        weightTextField.setText(String.valueOf(car.getWeight() ));
+        rpmTextField.setText(String.valueOf(car.getEngine().getEngSpeed()));
+        speedTextField.setText(String.valueOf(car.getActualSpeed()));
+        gearTextField.setText(String.valueOf(car.getGearbox().getCurrentGear()));
+        clutchTextField.setText(String.valueOf(car.getClutch().getClutchState() ? "Wciśnięte" : "Zwolnione"));
+        engineModelTextField.setText(car.getEngine().getModel());
+        engineWeightTextField.setText(car.getEngine().getWeight() + " kg");
+        enginePriceTextField.setText(car.getEngine().getPrice() + " zł");
+
+        gearboxModelTextField.setText(car.getGearbox().getModel());
+        gearboxWeightTextField.setText(car.getGearbox().getWeight() + " kg");
+        gearboxPriceTextField.setText(car.getGearbox().getPrice() + " zł");
+
+        clutchModelTextField.setText(car.getClutch().getModel());
+        clutchWeightTextField.setText(car.getClutch().getWeight() + " kg");
+        clutchPriceTextField.setText(car.getClutch().getPrice() + " zł");
+
+        carImageView.setTranslateX(car.getPosition().getX());
+        carImageView.setTranslateY(car.getPosition().getY());
     }
+    private void showError(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Błąd");
+        alert.setHeaderText("Nie można zmienić biegu");
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
 
 
 

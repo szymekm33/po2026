@@ -6,13 +6,14 @@ public class Engine extends Component {
     final int defengSpeed;
 
     public Engine(int speed, String emodel) {
+    super( "producentx", emodel, 150, 5000);
         if (speed < 1) {
             speed = 1;
         } else if (speed > maxengSpeed) {
             speed = maxengSpeed;
         }
         defengSpeed = speed;
-        model = emodel;
+
     }
 
     public void start() {
@@ -41,5 +42,8 @@ public class Engine extends Component {
         if (engSpeed < defengSpeed) {
             engSpeed = defengSpeed;
         }
+    }
+    public int getEngSpeed() {
+        return engSpeed;
     }
 }
