@@ -1,49 +1,49 @@
 package agh.po.symulator;
 
 public class Engine extends Component {
-    final int maxengSpeed = 5000;
-    int engSpeed;
-    final int defengSpeed;
+    final int maxRpm = 5000;
+    int rpm;
+    final int defaultRpm;
 
-    public Engine(int speed, String emodel) {
-    super( "producentx", emodel, 150, 5000);
+    public Engine(int speed, String engineModel) {
+    super( "producentx", engineModel, 150, 5000);
         if (speed < 1) {
             speed = 1;
-        } else if (speed > maxengSpeed) {
-            speed = maxengSpeed;
+        } else if (speed > maxRpm) {
+            speed = maxRpm;
         }
-        defengSpeed = speed;
+        defaultRpm = speed;
 
     }
 
     public void start() {
-        engSpeed = defengSpeed;
+        rpm = defaultRpm;
     }
 
     public void stop() {
-        engSpeed = 0;
+        rpm = 0;
     }
 
     public void increaseSpeed() {
-        if (engSpeed == 0) {
+        if (rpm == 0) {
             return;
         }
-        engSpeed += 100;
-        if (engSpeed > maxengSpeed) {
-            engSpeed = maxengSpeed;
+        rpm += 100;
+        if (rpm > maxRpm) {
+            rpm = maxRpm;
         }
     }
 
     public void decreaseSpeed() {
-        if (engSpeed == 0) {
+        if (rpm == 0) {
             return;
         }
-        engSpeed -= 100;
-        if (engSpeed < defengSpeed) {
-            engSpeed = defengSpeed;
+        rpm -= 100;
+        if (rpm < defaultRpm) {
+            rpm = defaultRpm;
         }
     }
-    public int getEngSpeed() {
-        return engSpeed;
+    public int getRpm() {
+        return rpm;
     }
 }

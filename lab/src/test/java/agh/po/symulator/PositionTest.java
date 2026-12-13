@@ -11,7 +11,7 @@ public class PositionTest {
     public void testMove() {
         Position position = new Position(0, 0);
 
-        position.move(3, 4, 2, 0.5);
+        position.move(0.5, 2, new Position(3, 4));
 
         assertEquals(0.6, position.x, 0.000001);
         assertEquals(0.8, position.y, 0.000001);
@@ -22,7 +22,7 @@ public class PositionTest {
     public void testMoveToTarget() {
         Position position = new Position(0, 0);
 
-        position.move(3, 4, 10, 1);
+        position.move(1, 10, new Position(3, 4));
 
         assertEquals(3, position.x, 0.000001);
         assertEquals(4, position.y, 0.000001);
@@ -33,7 +33,7 @@ public class PositionTest {
     public void testMoveWithZeroSpeed() {
         Position position = new Position(2, 3);
 
-        position.move(10, 20, 0, 1);
+        position.move(1, 0, new Position(10, 20));
 
         assertEquals(2, position.x, 0.000001);
         assertEquals(3, position.y, 0.000001);

@@ -19,6 +19,8 @@ public class SamochodController {
     @FXML private TextField speedTextField;
     @FXML private Button startButton;
     @FXML private Button stopButton;
+    @FXML private Button driveButton;
+    @FXML private Button deleteButton;
     @FXML private TextField rpmTextField;
     @FXML private Button speedupButton;
     @FXML private Button speeddownButton;
@@ -89,11 +91,11 @@ public class SamochodController {
     }
     @FXML
     private void onSpeedUpButton() {
-        car.engUp(); refresh();
+        car.increaseEngineSpeed(); refresh();
     }
     @FXML
     private void eonSpeedDownButton() {
-        car.engDown(); refresh();
+        car.decreaseEngineSpeed(); refresh();
     }
     @FXML
     private void onPressButton() {
@@ -103,11 +105,65 @@ public class SamochodController {
     private void onReleaseButton() {
         car.clutchRelease(); refresh();
     }
+    @FXML
+    private void onDriveButton() {
+        for (int i = 0; i < 5; i++) {
+            car.driveTo(200, 150, 0.5);
+        }
+        refresh();
+    }
+
+    @FXML
+    private void onDeleteButton() {
+        cars.remove(car);
+        if (cars.isEmpty()) {
+            carComboBox.getSelectionModel().clearSelection();
+            carComboBox.setValue(null);
+        } else {
+            carComboBox.getSelectionModel().selectFirst();
+        }
+        car = carComboBox.getValue();
+        refresh();
+    }
+
     private void refresh() {
+        boolean noCar = car == null;
+        startButton.setDisable(noCar);
+        stopButton.setDisable(noCar);
+        speedupButton.setDisable(noCar);
+        speeddownButton.setDisable(noCar);
+        gearupButton.setDisable(noCar);
+        geardownButton.setDisable(noCar);
+        pressButton.setDisable(noCar);
+        releaseButton.setDisable(noCar);
+        driveButton.setDisable(noCar);
+        deleteButton.setDisable(noCar);
+        carImageView.setVisible(!noCar);
+
+        if (noCar) {
+            modelTextField.clear();
+            registrationTextField.clear();
+            weightTextField.clear();
+            rpmTextField.clear();
+            speedTextField.clear();
+            gearTextField.clear();
+            clutchTextField.clear();
+            engineModelTextField.clear();
+            engineWeightTextField.clear();
+            enginePriceTextField.clear();
+            gearboxModelTextField.clear();
+            gearboxWeightTextField.clear();
+            gearboxPriceTextField.clear();
+            clutchModelTextField.clear();
+            clutchWeightTextField.clear();
+            clutchPriceTextField.clear();
+            return;
+        }
+
         modelTextField.setText(String.valueOf(car.getModel()));
         registrationTextField.setText(String.valueOf(car.getRegistration()));
         weightTextField.setText(String.valueOf(car.getWeight() ));
-        rpmTextField.setText(String.valueOf(car.getEngine().getEngSpeed()));
+        rpmTextField.setText(String.valueOf(car.getEngine().getRpm()));
         speedTextField.setText(String.valueOf(car.getActualSpeed()));
         gearTextField.setText(String.valueOf(car.getGearbox().getCurrentGear()));
         clutchTextField.setText(String.valueOf(car.getClutch().getClutchState() ? "Wciśnięte" : "Zwolnione"));

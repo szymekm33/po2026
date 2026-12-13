@@ -9,12 +9,12 @@ public class Car {
     final Clutch clutch;
     final Position position;
 
-    public Car(int speed, String emodel, int count, double xx, double yy) {
-        this("Unknown", "UNREGISTERED", 1000, speed, emodel, count, xx, yy);
+    public Car(int speed, String engineModel, int count, double x, double y) {
+        this("Unknown", "UNREGISTERED", 1000, speed, engineModel, count, x, y);
     }
 
-    public Car(String model, String registration, int weight, int speed, String emodel, int count, double xx, double yy) {
-        this(model, registration, weight, new Engine(speed, emodel), new Gearbox(count), new Clutch(), new Position(xx, yy));
+    public Car(String model, String registration, int weight, int speed, String engineModel, int count, double x, double y) {
+        this(model, registration, weight, new Engine(speed, engineModel), new Gearbox(count), new Clutch(), new Position(x, y));
     }
 
     public Car(String model, String registration, int weight, Engine e, Gearbox g, Clutch c, Position p) {
@@ -58,10 +58,10 @@ public class Car {
     public void gearDown() throws Exception {
         gearbox.gearDown();
     }
-    public void engUp() {
+    public void increaseEngineSpeed() {
         engine.increaseSpeed();
     }
-    public void engDown() {
+    public void decreaseEngineSpeed() {
         engine.decreaseSpeed();
     }
     public void clutchPress() {
@@ -85,12 +85,12 @@ public class Car {
         if (clutch.getClutchState()) {
             return 0;
         }
-        return engine.getEngSpeed() * gearbox.getCurrentRatio();
+        return engine.getRpm() * gearbox.getCurrentRatio();
     }
 
-    public void driveTo(double celx, double cely, double deltaT) {
+    public void driveTo(double targetX, double targetY, double deltaT) {
         double speed = getActualSpeed();
-        position.move(celx, cely, speed, deltaT);
+        position.move(deltaT, speed, new Position(targetX, targetY));
     }
 
     @Override
@@ -119,7 +119,7 @@ public class Car {
         System.out.println(position.getPosition());
         System.out.println("current gear is: " + gearbox.currentGear);
         System.out.println("Engine: " + engine.getModel());
-        System.out.println("Engine speed: " + engine.engSpeed);
+        System.out.println("Engine speed: " + engine.rpm);
         System.out.println("Clutch state: " + clutch.clutchState);
     }
 }

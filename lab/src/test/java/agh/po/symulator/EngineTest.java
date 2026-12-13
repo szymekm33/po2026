@@ -13,7 +13,7 @@ public class EngineTest {
 
         engine.increaseSpeed();
 
-        assertEquals(1000, engine.engSpeed);
+        assertEquals(1000, engine.rpm);
     }
 
     @Test
@@ -25,7 +25,7 @@ public class EngineTest {
 
         engine.decreaseSpeed();
 
-        assertEquals(1000, engine.engSpeed);
+        assertEquals(1000, engine.rpm);
     }
 
     @Test
@@ -36,7 +36,7 @@ public class EngineTest {
         engine.increaseSpeed();
         engine.increaseSpeed();
 
-        assertEquals(5000, engine.engSpeed);
+        assertEquals(5000, engine.rpm);
     }
 
     @Test
@@ -46,6 +46,6 @@ public class EngineTest {
 
         engine.decreaseSpeed();
 
-        assertEquals(900, engine.engSpeed);
+        assertEquals(900, engine.rpm);
     }
 }

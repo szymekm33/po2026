@@ -96,7 +96,7 @@ public class CarTest {
         car.clutchRelease();
         car.turnOff();
         assertEquals(0, car.getGearbox().getCurrentGear());
-        assertEquals(0, car.getEngine().getEngSpeed());
+        assertEquals(0, car.getEngine().getRpm());
         assertEquals(0.0, car.getActualSpeed(), 0.000001);
     }
 
@@ -108,7 +108,7 @@ public class CarTest {
         first.clutchPress();
         first.gearUp();
         first.clutchRelease();
-        assertEquals(0, second.getEngine().getEngSpeed());
+        assertEquals(0, second.getEngine().getRpm());
         assertEquals(0, second.getGearbox().getCurrentGear());
         assertEquals(10.0, first.getActualSpeed(), 0.000001);
     }

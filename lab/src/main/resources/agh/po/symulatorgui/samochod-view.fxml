@@ -21,6 +21,8 @@
             <ComboBox fx:id="carComboBox"
                       promptText="Wybierz samochód"
                       prefWidth="200"/>
+            <Button fx:id="deleteButton" text="Usu&#324;" onAction="#onDeleteButton"/>
+            <Button fx:id="driveButton" text="Jed&#378; do celu" onAction="#onDriveButton"/>
         </HBox>
     </top>
 

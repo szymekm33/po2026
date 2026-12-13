@@ -1,14 +1,14 @@
 package agh.po.symulator;
 
 public abstract class Component {
-    String producent;
+    String manufacturer;
     String model;
     int weight;
     int price;
 
 
-    public String getProducent() {
-        return producent;
+    public String getManufacturer() {
+        return manufacturer;
     }
     public String getModel() {
         return model;
@@ -19,8 +19,8 @@ public abstract class Component {
     public int getPrice() {
         return price;
     }
-    public Component(String producent, String model, int weight, int price) {
-        this.producent = producent;
+    public Component(String manufacturer, String model, int weight, int price) {
+        this.manufacturer = manufacturer;
         this.model = model;
         this.weight = weight;
         this.price = price;

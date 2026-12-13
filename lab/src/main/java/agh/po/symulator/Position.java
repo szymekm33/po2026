@@ -13,30 +13,30 @@ public class Position {
         return "Current position is: (" + x + "," + y + ")";
     }
 
-    public void move(double celx, double cely, double speed, double deltaT) {
-        double dx = celx - x;
-        double dy = cely - y;
+    public void move(double deltaT, double speed, Position target) {
+        double dx = target.getX() - x;
+        double dy = target.getY() - y;
         double distance = Math.sqrt(dx * dx + dy * dy);
 
         if (distance > 0 && speed > 0 && deltaT > 0) {
-            double droga = speed * deltaT;
+            double travelDistance = speed * deltaT;
 
-            if (droga >= distance) {
-                x = celx;
-                y = cely;
+            if (travelDistance >= distance) {
+                x = target.getX();
+                y = target.getY();
             } else {
-                // Dzielenie przez odległość daje kierunek o długości 1.
-                double kierunekX = dx / distance;
-                double kierunekY = dy / distance;
+                // Dividing by the distance gives a unit direction vector.
+                double directionX = dx / distance;
+                double directionY = dy / distance;
 
-                updatePosition(droga * kierunekX, droga * kierunekY);
+                updatePosition(travelDistance * directionX, travelDistance * directionY);
             }
         }
     }
 
-    public Position(double xx, double yy) {
-        x = xx;
-        y = yy;
+    public Position(double x, double y) {
+        this.x = x;
+        this.y = y;
     }
     public double getX() {
         return x;
