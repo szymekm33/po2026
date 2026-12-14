@@ -1,10 +1,18 @@
 package symulator.adresacja;
 
+import java.util.Objects;
+
 public class PrefiksIPv4 {
     private final IPv4 adresSieci;
     private final int dlugoscPrefiksu;
 
     public PrefiksIPv4(IPv4 adresSieci, int dlugoscPrefiksu) {
+        if (adresSieci == null) {
+            throw new IllegalArgumentException("Brak adresu sieci");
+        }
+        if (dlugoscPrefiksu < 0 || dlugoscPrefiksu > 32) {
+            throw new IllegalArgumentException("Niepoprawna dlugosc prefiksu: " + dlugoscPrefiksu);
+        }
         this.adresSieci = adresSieci;
         this.dlugoscPrefiksu = dlugoscPrefiksu;
 
@@ -17,4 +25,16 @@ public class PrefiksIPv4 {
         return dlugoscPrefiksu;
     }
 
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof PrefiksIPv4 innyPrefiks) {
+            return (this.adresSieci.equals(innyPrefiks.adresSieci) && this.dlugoscPrefiksu == innyPrefiks.dlugoscPrefiksu);
+        }
+        return false;
+    }
+    @Override
+    public int hashCode() {
+        return Objects.hash(adresSieci, dlugoscPrefiksu);
+    } //obliczamy jeden wspólny hash na podstawie przekazanych argumentów
 }
