@@ -13,8 +13,11 @@ public class PrefiksIPv4 {
         if (dlugoscPrefiksu < 0 || dlugoscPrefiksu > 32) {
             throw new IllegalArgumentException("Niepoprawna dlugosc prefiksu: " + dlugoscPrefiksu);
         }
-        this.adresSieci = adresSieci;
+
         this.dlugoscPrefiksu = dlugoscPrefiksu;
+        long maska = obliczMaske();
+        long siec = adresSieci.naLiczbe() & maska;
+        this.adresSieci = IPv4.zLiczby(siec);
 
     }
 
@@ -36,5 +39,19 @@ public class PrefiksIPv4 {
     @Override
     public int hashCode() {
         return Objects.hash(adresSieci, dlugoscPrefiksu);
-    } //obliczamy jeden wspólny hash na podstawie przekazanych argumentów
+    }//obliczamy jeden wspólny hash na podstawie przekazanych argumentów
+
+    private long obliczMaske() {
+        long maska = ((1L << dlugoscPrefiksu) - 1) << (32 - dlugoscPrefiksu);
+        return maska;
+    }
+
+    public boolean zawiera(IPv4 adres) {
+        long maska = obliczMaske();
+        long siec = adres.naLiczbe() & maska;
+        long siecDocelowa = this.adresSieci.naLiczbe() & maska;
+        return siec == siecDocelowa;
+    }
+
+
 }

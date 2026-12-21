@@ -1,6 +1,11 @@
 package agh.po.symulator;
 
-public class Car {
+import java.util.ArrayList;
+import java.util.List;
+
+public class Car extends Thread {
+    private volatile Position target;
+    private final List<CarListener> listeners = new ArrayList<>();
     private String model;
     private String registration;
     private int weight;
@@ -29,6 +34,8 @@ public class Car {
         this.model = model;
         this.registration = registration;
         this.weight = weight;
+        setDaemon(true);
+        start();
     }
     public String getModel() {
         return model;
@@ -54,31 +61,39 @@ public class Car {
 
     public void gearUp() throws Exception {
         gearbox.gearUp();
+        notifyListeners();
     }
     public void gearDown() throws Exception {
         gearbox.gearDown();
+        notifyListeners();
     }
     public void increaseEngineSpeed() {
         engine.increaseSpeed();
+        notifyListeners();
     }
     public void decreaseEngineSpeed() {
         engine.decreaseSpeed();
+        notifyListeners();
     }
     public void clutchPress() {
         clutch.press();
+        notifyListeners();
     }
     public void clutchRelease() {
         clutch.release();
+        notifyListeners();
     }
 
 
     public void turnOn() {
         engine.start();
+        notifyListeners();
     }
 
     public void turnOff() {
         engine.stop();
         gearbox.resetGear();
+        notifyListeners();
     }
 
     public double getActualSpeed() {
@@ -88,9 +103,48 @@ public class Car {
         return engine.getRpm() * gearbox.getCurrentRatio();
     }
 
+    public void addListener(CarListener l) {
+        listeners.add(l);
+    }
+
+    public void removeListener(CarListener l) {
+        listeners.remove(l);
+    }
+
+    private void notifyListeners() {
+        for (CarListener l : listeners) {
+            l.update();
+        }
+    }
+
     public void driveTo(double targetX, double targetY, double deltaT) {
         double speed = getActualSpeed();
         position.move(deltaT, speed, new Position(targetX, targetY));
+        notifyListeners();
+    }
+
+    public void driveTo(Position newTarget) {
+        this.target = newTarget;
+    }
+
+    @Override
+    public void run() {
+        double dt = 0.1;
+
+        while (true) {
+            Position destination = target;
+
+            if (destination != null && !position.samePosition(destination)) {
+                position.move(dt, getActualSpeed(), destination);
+                notifyListeners();
+            }
+
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                return;
+            }
+        }
     }
 
     @Override
@@ -108,11 +162,10 @@ public class Car {
         car.gearbox.gearUp();
         car.clutch.release();
         car.engine.increaseSpeed();
-
-        System.out.println("Speed: " + car.getActualSpeed());
-        car.driveTo(30, 0, 1);
-        System.out.println(car.position.getPosition());
-        car.turnOff();
+        car.driveTo(new Position(30, 0));
+        for (int i = 0; i < 10; i++) {
+            System.out.println(car.getPosition().getPosition());
+        }
     }
 
     public void displayStatus() {

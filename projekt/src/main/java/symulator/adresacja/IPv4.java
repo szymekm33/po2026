@@ -58,4 +58,28 @@ public class IPv4 {
 
         return true;
     }
+
+
+    public long naLiczbe() {
+        String[] oktety = this.adres.split("\\.");
+
+        long pierwszy = Integer.parseInt(oktety[0]);
+        long drugi = Integer.parseInt(oktety[1]);
+        long trzeci = Integer.parseInt(oktety[2]);
+        long czwarty = Integer.parseInt(oktety[3]);
+
+        return (pierwszy << 24) | (drugi << 16)
+                | (trzeci << 8) | czwarty;
+    }
+
+    public static IPv4 zLiczby(long liczba) {
+        long pierwszy = (liczba >> 24) & 255;
+        long drugi = (liczba >> 16) & 255;
+        long trzeci = (liczba >> 8) & 255;
+        long czwarty = liczba & 255;
+
+        String adres = pierwszy + "." + drugi + "." + trzeci + "." + czwarty;
+
+        return new IPv4(adres);
+    }
 }

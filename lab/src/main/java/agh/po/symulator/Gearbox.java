@@ -20,7 +20,7 @@ public class Gearbox extends Component {
 
     public void gearUp() throws Exception {
         if (clutch == null || !clutch.getClutchState()) {
-            throw new Exception("Najpierw wciśnij sprzęgło!");
+            throw new Exception("Push clutch first!");
         }
 
         if (currentGear < gearCount) {
@@ -30,7 +30,7 @@ public class Gearbox extends Component {
 
     public void gearDown() throws Exception {
         if (clutch == null || !clutch.getClutchState()) {
-            throw new Exception("Najpierw wciśnij sprzęgło!");
+            throw new Exception("Push clutch first!");
         }
 
         if (currentGear > 0) {

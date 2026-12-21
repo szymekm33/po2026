@@ -1,5 +1,6 @@
 package agh.po.symulatorgui;
 
+import agh.po.symulator.CarListener;
 import javafx.scene.control.Alert;
 import agh.po.symulator.Car;
 import javafx.fxml.FXML;
@@ -11,7 +12,15 @@ import javafx.scene.layout.Pane;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-public class SamochodController {
+public class SamochodController implements CarListener {
+
+    @Override
+    public void update() {
+        refresh();
+    }
+
+
+
     @FXML private ComboBox<Car> carComboBox;
     @FXML private TextField modelTextField;
     @FXML private TextField registrationTextField;
@@ -45,6 +54,17 @@ public class SamochodController {
     private Car car;
     private ObservableList<Car> cars = FXCollections.observableArrayList();
 
+    private void setActiveCar(Car newCar) {
+        if (car != null) {
+            car.removeListener(this);
+        }
+        car = newCar;
+        if (car != null) {
+            car.addListener(this);
+        }
+        refresh();
+    }
+
     @FXML
     private void initialize() {
         cars.add(new Car("Golf V", "KNS1234",
@@ -54,10 +74,10 @@ public class SamochodController {
 
         carComboBox.setItems(cars);
         carComboBox.getSelectionModel().selectFirst();
-        car = carComboBox.getValue();
+        setActiveCar(carComboBox.getSelectionModel().getSelectedItem());
 
         carComboBox.setOnAction(event -> {
-            car = carComboBox.getValue();
+            setActiveCar(carComboBox.getSelectionModel().getSelectedItem());
             refresh();
         });
         refresh();
@@ -65,11 +85,11 @@ public class SamochodController {
     @FXML
     private void onStartButton() {
         car.turnOn();
-        refresh();
+
     }
     @FXML
     private void onStopButton() {
-        car.turnOff(); refresh();
+        car.turnOff();
     }
     @FXML
     private void onGearupButton() {
@@ -78,7 +98,7 @@ public class SamochodController {
         } catch (Exception e) {
             showError(e.getMessage());
         }
-        refresh();
+
     }
     @FXML
     private void onGearDownButton() {
@@ -87,30 +107,30 @@ public class SamochodController {
         } catch (Exception e) {
             showError(e.getMessage());
         }
-        refresh();
+
     }
     @FXML
     private void onSpeedUpButton() {
-        car.increaseEngineSpeed(); refresh();
+        car.increaseEngineSpeed();
     }
     @FXML
     private void eonSpeedDownButton() {
-        car.decreaseEngineSpeed(); refresh();
+        car.decreaseEngineSpeed();
     }
     @FXML
     private void onPressButton() {
-        car.clutchPress(); refresh();
+        car.clutchPress();
     }
     @FXML
     private void onReleaseButton() {
-        car.clutchRelease(); refresh();
+        car.clutchRelease();
     }
     @FXML
     private void onDriveButton() {
         for (int i = 0; i < 5; i++) {
             car.driveTo(200, 150, 0.5);
         }
-        refresh();
+
     }
 
     @FXML
@@ -122,8 +142,8 @@ public class SamochodController {
         } else {
             carComboBox.getSelectionModel().selectFirst();
         }
-        car = carComboBox.getValue();
-        refresh();
+        setActiveCar(carComboBox.getSelectionModel().getSelectedItem());
+
     }
 
     private void refresh() {

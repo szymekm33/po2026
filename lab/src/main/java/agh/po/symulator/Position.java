@@ -33,6 +33,10 @@ public class Position {
             }
         }
     }
+    public boolean samePosition(Position target) {
+        return Math.abs(x - target.getX()) < 0.000001
+                && Math.abs(y - target.getY()) < 0.000001;
+    }
 
     public Position(double x, double y) {
         this.x = x;
